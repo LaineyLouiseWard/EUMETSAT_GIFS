@@ -1,7 +1,7 @@
 # EUMETSAT Storm GIFs
 
 Satellite animations of storms over Ireland from EUMETSAT MSG SEVIRI data,
-for the UCD Aimsir exhibition in Science North.
+for the UCD AIMSIR exhibition in Science North.
 
 ## Quick start
 
