@@ -1,0 +1,14 @@
+# API credentials
+credentials.yaml
+
+# Data (large satellite files)
+downloads/
+unzipped/
+renders/
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/

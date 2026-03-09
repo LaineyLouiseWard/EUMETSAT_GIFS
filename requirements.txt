@@ -1,0 +1,7 @@
+eumdac
+satpy
+pyresample
+matplotlib
+cartopy
+imageio[ffmpeg]
+pyyaml
