@@ -1,7 +1,27 @@
 # EUMETSAT Storm GIFs
 
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Satpy](https://img.shields.io/badge/Satpy-0.60-blue)
+![Cartopy](https://img.shields.io/badge/Cartopy-green)
+![EUMETSAT API](https://img.shields.io/badge/EUMETSAT-API-orange)
+
 Satellite animations of storms over Ireland from EUMETSAT MSG SEVIRI data,
-for the UCD AIMSIR exhibition in Science North.
+produced for the UCD AIMSIR exhibition at Science North. Part of a broader
+science communication effort alongside PhD research in AI for weather and
+climate prediction.
+
+---
+
+## Tech Stack
+
+| Category | Tools |
+|----------|-------|
+| **Satellite processing** | Satpy, Pyresample, Pyspectral |
+| **Visualisation** | Matplotlib, Cartopy |
+| **Animation** | ImageIO (FFmpeg backend) |
+| **Data access** | EUMETSAT Data Access Client (eumdac) |
+
+---
 
 ## Quick start
 
@@ -57,6 +77,21 @@ python scripts/inspect_nat.py path/to.nat  # specific file
 ```
 
 Lists available channels and composites for a SEVIRI `.nat` file.
+
+## Disk space / cleanup
+
+Satellite data is large. When using `run_all.py`, intermediate files
+(`downloads/`, `unzipped/`, `renders/`) are automatically deleted after
+each storm finishes, so only one storm's worth of temp data exists at a time.
+
+If running steps manually, you can free space afterwards:
+
+```bash
+rm -rf downloads/ unzipped/ renders/
+```
+
+These are regenerated if the pipeline runs again.
+Do **not** delete `outputs/` (final GIFs + MP4s).
 
 ## Directory layout
 
