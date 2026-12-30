@@ -18,6 +18,10 @@ from storms import STORMS, PRODUCTS, CROPS, ROOT
 
 warnings.filterwarnings("ignore", message="invalid value encountered in sin")
 warnings.filterwarnings("ignore", message="invalid value encountered in cos")
+warnings.filterwarnings("ignore", message="invalid value encountered in cast")
+warnings.filterwarnings("ignore", message="No 'platform_name'")
+warnings.filterwarnings("ignore", message="No sensor name specified")
+warnings.filterwarnings("ignore", message="SEVIRI quality flag")
 
 
 def render_storm(key, cfg):

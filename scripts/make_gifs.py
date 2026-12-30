@@ -9,8 +9,10 @@ FPS = 6
 
 def make_outputs_for_storm(key):
     renders = ROOT / "renders" / key
-    out_dir = ROOT / "outputs" / key
-    out_dir.mkdir(parents=True, exist_ok=True)
+    gif_dir = ROOT / "outputs" / key / "gifs"
+    mp4_dir = ROOT / "outputs" / key / "mp4s"
+    gif_dir.mkdir(parents=True, exist_ok=True)
+    mp4_dir.mkdir(parents=True, exist_ok=True)
 
     for product in PRODUCTS:
         for crop in CROPS:
@@ -24,11 +26,11 @@ def make_outputs_for_storm(key):
             images = [imageio.imread(fn) for fn in frames]
             basename = f"{key}_{product}_{crop}"
 
-            gif_path = out_dir / f"{basename}.gif"
+            gif_path = gif_dir / f"{basename}.gif"
             imageio.mimsave(gif_path, images, fps=FPS, loop=0)
             print(f"  -> {gif_path}")
 
-            mp4_path = out_dir / f"{basename}.mp4"
+            mp4_path = mp4_dir / f"{basename}.mp4"
             h, w = images[0].shape[:2]
             h_even, w_even = h - h % 2, w - w % 2
             with imageio.get_writer(
